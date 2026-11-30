@@ -138,6 +138,10 @@
           <div class="card-title" style="margin:0;">🧮 Clinical Calculators</div>
           <p style="margin:0;font-size:13px;color:var(--text-secondary);">คำนวณ Thai CV Risk Score (Lab/Non-Lab), CKD-EPI 2021 eGFR + เช็กความปลอดภัยยา, BMI เอเชีย และ Non-HDL-C</p>
         </div>
+        <div class="disease-overview-card" data-go="vaccines">
+          <div class="card-title" style="margin:0;">💉 Adult Vaccines (2569)</div>
+          <p style="margin:0;font-size:13px;color:var(--text-secondary);">ตารางวัคซีนผู้ใหญ่และผู้สูงอายุ IDTHAI 2569 แยกตามช่วงอายุ โรคประจำตัว (DM/หัวใจ/ไต) หญิงตั้งครรภ์ พร้อมภาพตารางฉบับเต็ม</p>
+        </div>
       </div>
     `;
 
@@ -457,6 +461,10 @@
     if (state.route === 'calculators') {
       breadcrumb.textContent = 'OPD Toolkit · Clinical Calculators';
       return window.AMBOSS.renderCalculators(mainContent);
+    }
+    if (state.route === 'vaccines') {
+      breadcrumb.textContent = 'OPD Toolkit · Adult Vaccines (IDTHAI 2569)';
+      return window.AMBOSS.renderVaccines(mainContent);
     }
   }
 
