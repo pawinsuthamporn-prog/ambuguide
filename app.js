@@ -56,7 +56,7 @@
           <div>
             <div class="hero-kicker">THAI AMBULATORY MEDICINE REFERENCE</div>
             <h1 class="hero-title">คลังแนวทางเวชปฏิบัติ OPD (DM · HTN · DLP)</h1>
-            <p class="hero-sub">ออกแบบสไตล์ AMBOSS สำหรับแพทย์และนักศึกษาแพทย์ไทย รวบรวมเกณฑ์วินิจฉัย Interactive Flowchart, เกณฑ์เริ่มยา, เป้าหมายการรักษา, บัญชียาหลักฯ, OPD Checklist และตัวคำนวณสำคัญไว้ในที่เดียว</p>
+            <p class="hero-sub">คู่มือเวชปฏิบัติผู้ป่วยนอกสำหรับแพทย์และนักศึกษาแพทย์ไทย รวบรวมเกณฑ์วินิจฉัย Interactive Flowchart, เกณฑ์เริ่มยา, เป้าหมายการรักษา, บัญชียาหลักฯ, OPD Checklist และตัวคำนวณสำคัญไว้ในที่เดียว</p>
             <div class="hero-ref">📚 อ้างอิง: Thai DM CPG 2566 · Thai HTN 2567 · RCPT DLP 2567 + ADA/ESC ล่าสุด</div>
           </div>
           <div class="hero-actions">
