@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AMBOSS · Thai Ambulatory Medicine (DM · HTN · DLP)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Left Sidebar (AMBOSS Library style) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-header">
+        <div class="brand" data-route="home">
+          <div class="brand-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+              <path d="M2 17l10 5 10-5"/>
+              <path d="M2 12l10 5 10-5"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">AMBOSS <span class="brand-badge">THAI</span></div>
+            <div class="brand-sub">Ambulatory Medicine OPD</div>
+          </div>
+        </div>
+        <button id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close menu">✕</button>
+      </div>
+
+      <div class="sidebar-search-wrap">
+        <button id="openSearchBtn" class="sidebar-search-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <span>ค้นหาโรค, ยา, เกณฑ์...</span>
+          <kbd>⌘K</kbd>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group-label">CLINICAL LIBRARY</div>
+        <button class="nav-item active" data-route="home">
+          <span class="nav-dot dot-slate"></span>
+          <span>Overview & Quick Reference</span>
+        </button>
+        <button class="nav-item" data-route="dm">
+          <span class="nav-dot dot-teal"></span>
+          <span>DM · เบาหวาน (2566)</span>
+        </button>
+        <button class="nav-item" data-route="htn">
+          <span class="nav-dot dot-blue"></span>
+          <span>HTN · ความดันโลหิตสูง (2567)</span>
+        </button>
+        <button class="nav-item" data-route="dlp">
+          <span class="nav-dot dot-amber"></span>
+          <span>DLP · ไขมันผิดปกติ (2567)</span>
+        </button>
+
+        <div class="nav-group-label">OPD CLINICAL TOOLKIT</div>
+        <button class="nav-item" data-route="drugs">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+          <span>Drug Directory (บัญชี/ขนาดยา)</span>
+        </button>
+        <button class="nav-item" data-route="opd">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span>OPD Guide & Checklist</span>
+        </button>
+        <button class="nav-item" data-route="calculators">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+          <span>Clinical Calculators</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="ref-title">Thai Guidelines Reference</div>
+        <div class="ref-list">
+          • Thai DM CPG 2566 + ADA<br/>
+          • Thai HTN 2567 + ESC<br/>
+          • RCPT DLP 2567 + NLEM
+        </div>
+      </div>
+    </aside>
+
+    <div id="sidebarOverlay" class="sidebar-overlay"></div>
+
+    <!-- Main Content Area -->
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="openSidebarBtn" class="icon-btn mobile-only" aria-label="Open menu">☰</button>
+          <div id="topbarBreadcrumb" class="breadcrumb">Overview</div>
+        </div>
+        <div class="topbar-right">
+          <label class="hy-toggle" title="ไฮไลต์เฉพาะจุดสำคัญ (High-Yield) สำหรับดูไว ๆ ตอนออกตรวจ OPD">
+            <input type="checkbox" id="highYieldToggle" />
+            <span class="hy-slider"></span>
+            <span class="hy-label">⚡ High-Yield Mode</span>
+          </label>
+        </div>
+      </header>
+
+      <main id="mainContent" class="main-content">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Global Command Search Modal (Cmd+K) -->
+  <div id="searchModal" class="modal-backdrop hidden">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="globalSearchInput" type="text" placeholder="พิมพ์ค้นหา เช่น A1C, Target BP, Metformin, eGFR, TG 500, Spironolactone..." autocomplete="off" />
+        <button id="closeSearchBtn" class="kbd-btn">ESC</button>
+      </div>
+      <div id="globalSearchResults" class="search-results"></div>
+    </div>
+  </div>
+
+  <!-- Toast notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Data Modules -->
+  <script src="data/dm.js"></script>
+  <script src="data/htn.js"></script>
+  <script src="data/dlp.js"></script>
+  <script src="data/drugs.js"></script>
+  <script src="data/opd.js"></script>
+
+  <!-- UI Component Modules -->
+  <script src="components/flowchart.js"></script>
+  <script src="components/drugDirectory.js"></script>
+  <script src="components/opdGuide.js"></script>
+  <script src="components/calculators.js"></script>
+
+  <!-- Main App Controller -->
+  <script src="app.js"></script>
+</body>
+</html>
