@@ -154,7 +154,8 @@
       { id: 'dx', label: '1. Diagnosis (เกณฑ์ Dx)' },
       { id: 'flowchart', label: '2. Flowchart' },
       { id: 'start', label: '3. When to Start Meds' },
-      { id: 'goals', label: '4. End Goals (เป้าหมาย)' }
+      { id: 'goals', label: '4. End Goals (เป้าหมาย)' },
+      { id: 'lifestyle', label: '5. Lifestyle & Advise' }
     ];
 
     mainContent.innerHTML = `
@@ -370,6 +371,72 @@
             </table>
           </div>
         </div>
+      `;
+      return;
+    }
+
+    if (state.diseaseTab === 'lifestyle') {
+      const lsm = disease.lifestyleModification;
+      const advise = disease.patientAdvise || [];
+
+      body.innerHTML = `
+        ${
+          lsm
+            ? `
+          <div class="card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;">
+              <div class="card-title" style="margin:0;">🥗 Lifestyle Modification (การปรับเปลี่ยนพฤติกรรมตาม Guideline) — ${disease.code}</div>
+            </div>
+            <p style="margin:0 0 16px;font-size:13px;color:var(--text-muted);">📘 ${lsm.guidelineNote}</p>
+            <div class="lsm-grid">
+              ${lsm.pillars
+                .map(
+                  (p) => `
+                <div class="lsm-card" data-hy="true">
+                  <div class="lsm-card-header">
+                    <span class="lsm-icon">${p.icon}</span>
+                    <div>
+                      <div class="lsm-title">${p.category}</div>
+                      <div class="lsm-target">${p.target}</div>
+                    </div>
+                  </div>
+                  <ul class="lsm-bullets">
+                    ${p.bullets.map((b) => `<li>${b}</li>`).join('')}
+                  </ul>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+            : ''
+        }
+
+        ${
+          advise.length
+            ? `
+          <div class="card">
+            <div class="card-title">🗣️ แนวทางการให้คำแนะนำผู้ป่วย (Patient Counseling / Advise) — ${disease.code}</div>
+            <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-secondary);">ประเด็นสำคัญสำหรับสื่อสารกับผู้ป่วยและญาติหน้างาน OPD</p>
+            <div class="lsm-grid">
+              ${advise
+                .map(
+                  (a) => `
+                <div class="advise-card" data-hy="true">
+                  <div class="advise-title"><span>${a.icon}</span> <span>${a.topic}</span></div>
+                  <ul class="lsm-bullets">
+                    ${a.bullets.map((b) => `<li>${b}</li>`).join('')}
+                  </ul>
+                </div>
+              `
+                )
+                .join('')}
+            </div>
+          </div>
+        `
+            : ''
+        }
       `;
     }
   }
