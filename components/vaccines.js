@@ -190,11 +190,46 @@ window.AMBOSS.renderVaccines = function (container) {
       return;
     }
 
+    if (state.tab === 'seetext') {
+      const notes = data.seeTextNotes || [];
+      body.innerHTML = `
+        <div class="card">
+          <div class="card-title">📖 ขยายความ "See text" จากตารางวัคซีน IDTHAI 2569</div>
+          <p style="margin:0 0 16px;font-size:13.5px;color:var(--text-secondary);">สรุปรายละเอียดสูตรเข็ม ขนาดยา และระยะห่างของทุกช่องที่ระบุคำว่า <strong>"See text"</strong> ในตารางที่ 1 และตารางที่ 2 ฉบับทางการ</p>
+          <div class="lsm-grid">
+            ${notes
+              .map(
+                (item) => `
+              <div class="lsm-card" data-hy="true">
+                <div class="lsm-card-header">
+                  <span class="lsm-icon">${item.icon}</span>
+                  <div>
+                    <div class="lsm-title">${item.title}</div>
+                    <div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">${item.tableRef}</div>
+                    <div class="lsm-target">${item.highlight}</div>
+                  </div>
+                </div>
+                <ul class="lsm-bullets">
+                  ${item.bullets.map((b) => `<li>${b}</li>`).join('')}
+                </ul>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
     if (state.tab === 'charts') {
       body.innerHTML = `
         <div class="card">
-          <div class="card-title">🖼️ ตารางคำแนะนำการให้วัคซีนฉบับทางการ (IDTHAI 2569 / 2026)</div>
-          <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-secondary);">คลิกที่ภาพตารางเพื่อขยายดูรายละเอียดขนาดเต็มจอ</p>
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <div class="card-title" style="margin:0;">🖼️ ตารางคำแนะนำการให้วัคซีนฉบับทางการ (IDTHAI 2569 / 2026)</div>
+            <button type="button" class="btn btn-primary" id="jumpSeeTextFromChartsBtn" style="padding:5px 11px;font-size:12.5px;">📖 อ่านขยายความ "See text" ทั้งหมด</button>
+          </div>
+          <p style="margin:0 0 14px;font-size:13.5px;color:var(--text-secondary);">คลิกที่ภาพตารางเพื่อขยายดูรายละเอียดขนาดเต็มจอ — หากเจอช่องที่เขียนว่า <strong>See text</strong> กดปุ่มด้านบนเพื่อดูสูตรเต็มได้เลย</p>
           <div class="ref-charts-grid">
             ${data.referenceCharts
               .map(
@@ -215,6 +250,17 @@ window.AMBOSS.renderVaccines = function (container) {
           </div>
         </div>
       `;
+
+      const jumpSeeTextBtn = body.querySelector('#jumpSeeTextFromChartsBtn');
+      if (jumpSeeTextBtn) {
+        jumpSeeTextBtn.addEventListener('click', () => {
+          state.tab = 'seetext';
+          container.querySelectorAll('#vaccineSectionTabs .tab-btn').forEach((b) => {
+            b.classList.toggle('active', b.dataset.vtab === 'seetext');
+          });
+          renderTabBody();
+        });
+      }
 
       body.querySelectorAll('.ref-chart-card').forEach((card) => {
         const idx = Number(card.dataset.chartIdx);
@@ -240,6 +286,7 @@ window.AMBOSS.renderVaccines = function (container) {
 
     <div class="section-tabs" id="vaccineSectionTabs">
       <button class="tab-btn active" data-vtab="table">📋 ตารางสรุปวัคซีนทั้งหมด</button>
+      <button class="tab-btn" data-vtab="seetext">📖 ขยายความ "See text" (สูตรวัคซีน)</button>
       <button class="tab-btn" data-vtab="opd">🏥 Quick Check ตามกลุ่มผู้ป่วย OPD</button>
       <button class="tab-btn" data-vtab="charts">🖼️ ตาราง Guideline ฉบับเต็ม (2569)</button>
     </div>
